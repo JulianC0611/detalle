@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Error 404: no dejo de pensar en ti</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #FFF3B0, #FADADD, #C8E6C9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Segoe UI", 'Times New Roman', Times, serif;
+            overflow: hidden;
+        }
+
+        /* Tarjeta */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            max-width: 420px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            animation: aparecer 1.2s ease;
+            z-index: 2;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #E8B400;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        /* Botón */
+        button {
+            margin-top: 20px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            background-color: #F48FB1;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            animation: latido 1s infinite;
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        /* Mensaje */
+        #mensajeExtra {
+            margin-top: 22px;
+            opacity: 0;
+            transform: translateY(15px);
+            color: #66BB6A;
+            font-weight: bold;
+            font-size: 17px;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        #mensajeExtra.mostrar {
+            opacity: 1;
+            transform: translateY(0);
+        }
+       #mensajeExtra2 {
+            margin-top: 22px;
+            opacity: 0;
+            transform: translateY(15px);
+            color: #66BB6A;
+            font-weight: bold;
+            font-size: 17px;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        #mensajeExtra2.mostrar2 {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Corazones */
+        .corazon {
+            position: absolute;
+            bottom: -20px;
+            font-size: 20px;
+            animation: flotar 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes flotar {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.4);
+                opacity: 0;
+            }
+        }
+        /* Fondo con la foto */
+.fondo{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-image: url("linda.jpeg");
+    background-size: cover;
+    background-position: center;
+
+    filter: blur(6px) brightness(0.6);
+    z-index: 0;
+}
+
+/* Asegurar que la tarjeta quede encima */
+.card{
+    position: relative;
+    z-index: 2;
+}
+
+/* Corazones por encima del fondo */
+.corazon{
+    z-index: 1;
+}
+
+    </style>
+</head>
+<body>
+<body>
+
+<div class="fondo"></div>
+
+<div class="card">
+
+    <div class="card">
+        <h1>Para la preciosa💚🩷💛</h1>
+        <p>
+            Quería hacerte esto porque quiero que sepas que sos lo que 
+            me alegra mis dias ultimamente. 
+            A pesar de que ayer tuve un mal dia y no te hable en todo el dia, estuve haciendo esto
+            porque capaz no te hable pero siempre estas en mis pensamientos 
+        </p>
+
+        <button onclick="mostrartodo()">Haz clic aquí 🩷</button>
+
+        <div id="mensajeExtra"></div>
+        <div id="mensajeExtra2"> </div>
+               
+    </div>
+
+    <script>
+        const texto1 = "Sabes que te amo con mi corazon y con mi alma, desde el dia 1 que nos volvimos a hablar me sacabas una sonrisa";
+         const texto2 = "hice esto con mucho amor, quise tener este pequeño detalle para que te quede claro todo el amor que siento por vos, capaz vos no veas como me siento cuando me hablas, pero quiero que seas consiente de lo que me haces sentir";
+
+         let i = 0;
+         let j = 0;
+
+        function escribirTexto1() {
+            if (i < texto1.length){
+            document.getElementById("mensajeExtra").innerHTML+=texto1.charAt(i);
+            i++;
+            setTimeout(escribirTexto1,60) 
+            } else {
+                setTimeout(escribirTexto2,800)
+            }
+        }
+       function escribirTexto2() {
+            if (j < texto2.length){
+            document.getElementById("mensajeExtra2").innerHTML+=texto2.charAt(j);
+            j++;
+            setTimeout(escribirTexto2,60) 
+            } 
+        }
+        function mostrartodo(){
+            document.getElementById("mensajeExtra").classList.add("mostrar")
+             document.getElementById("mensajeExtra2").classList.add("mostrar2");
+            escribirTexto1()
+           reproducirMusica()
+        }
+         </script>
+        <script>
+function reproducirMusica() {
+    const audio = document.getElementById("musica");
+    audio.volume = 0.8; 
+    audio.play();
+}
+</script>
+      <script>
+// Crear corazones flotando
+        function crearCorazon() {
+            const corazon = document.createElement("div");
+            corazon.classList.add("corazon");
+            corazon.innerHTML = "💖";
+            corazon.style.left = Math.random() * 100 + "vw";
+            corazon.style.animationDuration = (4 + Math.random() * 3) + "s";
+            document.body.appendChild(corazon);
+
+            setTimeout(() => {
+                corazon.remove();
+            }, 7000);
+        }
+
+        setInterval(crearCorazon, 600);
+    </script>
+  <audio id="musica" loop>
+    <source src="So This Is Love.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+</audio>
+</body>
+</html>
